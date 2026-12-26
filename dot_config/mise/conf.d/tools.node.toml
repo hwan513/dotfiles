@@ -1,0 +1,6 @@
+[tools]
+node = "latest"
+"aqua:pnpm" = "latest" # TODO: remove aqua specifier when lock file behaves
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "npm"]

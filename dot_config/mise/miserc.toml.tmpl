@@ -1,0 +1,11 @@
+env_conf_d = true
+
+# Could also consider defining env_sets based on specific profiles
+env = [
+{{- if ne .os "wsl" }} "host", {{- end }}
+{{- if eq "personal" .profile }} "misc", {{- end }}
+{{- if has "ai" .tools }} "ai", {{- end }}
+{{- if has "node" .tools }} "node", {{- end }}
+{{- if has "python" .tools }} "python", {{- end }}
+{{- if has "rust" .tools }} "rust", {{- end }}
+]

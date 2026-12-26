@@ -1,0 +1,4 @@
+[tools]
+"npm:epub-wordcount" = "latest"
+ripgrep-all = "latest"
+yt-dlp = "latest"

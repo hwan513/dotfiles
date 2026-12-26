@@ -4,7 +4,7 @@ fish_add_path "$HOME/.local/bin"
 fish_add_path "$XDG_CONFIG_HOME/zsh/scripts"
 
 {{- if has "orbstack" .tools }}
-source ~/.orbstack/shell/init.fish 2>/dev/null; or true
+source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 {{- end }}
 
 {{- if has "nix" .tools }}

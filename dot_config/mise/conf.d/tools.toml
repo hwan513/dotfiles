@@ -1,0 +1,28 @@
+# List of all default tools useful for dev
+[tools]
+# apps
+bottom = "latest"
+neovim = "0.12"
+yazi = "latest"
+zellij = "latest"
+dust = "latest"
+gdu = "latest"
+tmux = "latest"
+
+# shell
+fd = "latest"
+fzf = "latest"
+lsd = "latest"
+ripgrep = "latest"
+zoxide = "latest"
+just = "latest"
+fastfetch = "latest"
+hyperfine = "latest"
+
+# diffs
+delta = "latest"
+difftastic = "latest"
+
+# jj 
+jj = "0.47"
+jjui = "0.10"

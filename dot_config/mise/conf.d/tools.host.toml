@@ -1,0 +1,4 @@
+# Install these on non-vm instances
+[tools."github:jtroo/kanata"]
+version = "1.10.0"
+rename_exe = { "kanata_?????_[ax]*" = "kanata" }
