@@ -1,4 +1,4 @@
-{{- if has "android" .profiles }}
+{{- if has "android" .tools -}}
 # Android (exports/zsh-android)
 set -gx ANDROID_HOME "$HOME/Library/Android/sdk"
 set -gx PATH $ANDROID_HOME/cmdline-tools/tools/bin "$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools" $PATH

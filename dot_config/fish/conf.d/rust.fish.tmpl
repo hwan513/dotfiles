@@ -1,4 +1,4 @@
-{{- if has "rust" .profiles -}}
+{{- if has "rust" .tools -}}
 set -gx CARGO_HOME $XDG_CONFIG_HOME/cargo
 set -gx RUSTUP_HOME $XDG_CONFIG_HOME/rustup
 fish_add_path "$CARGO_HOME/bin" # binaries installed by cargo install
@@ -11,4 +11,4 @@ alias cbu "cargo build"
 alias cte "cargo test"
 
 set -gx BACON_PREFS $XDG_CONFIG_HOME/bacon/prefs.toml
-{{- end -}}
+{{ end -}}

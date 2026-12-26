@@ -1,0 +1,8 @@
+{{- $profile := get . "profile" -}}
+{{- $browsers := dict
+  "darwin" "safari"
+  "linux" "firefox"
+  "wsl" "/mnt/c/Program Files/Mozilla Firefox/firefox.exe"
+  "wsl:work" "/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+-}}
+{{- get $browsers (printf "%s:%s" .os $profile) | default (get $browsers .os) -}}

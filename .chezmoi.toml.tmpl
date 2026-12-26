@@ -1,9 +1,13 @@
-# Set of tool profiles enabled on this machine.
-# Used to conditionally source zsh exports in dot_config/zsh/dot_zshrc.tmpl.
-# Valid values: "android", "rust", "orbstack"
+{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "personal" "work") -}}
+{{- $tools := promptMultichoiceOnce . "tools" "Enabled tools" (list "android" "rust" "orbstack" "qmk") -}}
+{{- $shell := promptChoiceOnce . "shell" "Default shell" (list "fish" "zsh") "fish" -}}
+{{- $os := .chezmoi.os -}}
+{{- if contains "microsoft" (lower (dig "kernel" "osrelease" "" .chezmoi)) -}}
+  {{- $os = "wsl" -}}
+{{- end -}}
+
 [data]
-profiles = []
-# Shell used on this machine.
-# Controls which shell config is applied (see .chezmoiignore).
-# Valid values: "fish", "zsh". Defaults to "fish".
-shell = "fish"
+profile = {{ $profile | quote }}
+tools = {{ $tools | toToml }}
+shell = {{ $shell | quote }}
+os = {{ $os | quote }}

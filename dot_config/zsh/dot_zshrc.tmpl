@@ -1,7 +1,9 @@
 #!/bin/zsh
 # Functions and brew
 source "$ZDOTDIR/zsh-functions"
-{{ if eq .chezmoi.os "darwin" }}_zsh_add_file "exports/zsh-brew"{{ end }}
+{{- if eq .chezmoi.os "darwin" }}
+_zsh_add_file "exports/zsh-brew"
+{{- end }}
 
 # Plugin vars
 _zsh_add_file "zsh-zim"
@@ -21,10 +23,18 @@ _zsh_add_file "exports/zsh-jj"
 _zsh_add_file "exports/zsh-scripts"
 _zsh_add_file "exports/zsh-java"
 
-{{ if has "android" .profiles }}_zsh_add_file "exports/zsh-android"{{ end }}
-{{ if has "rust" .profiles }}_zsh_add_file "exports/zsh-cargo"{{ end }}
-{{ if has "rust" .profiles }}_zsh_add_file "exports/zsh-bacon"{{ end }}
-{{ if has "orbstack" .profiles }}_zsh_add_file "exports/zsh-orbstack"{{ end }}
+{{- if has "android" .tools }}
+_zsh_add_file "exports/zsh-android"
+{{- end }}
+{{- if has "rust" .tools }}
+_zsh_add_file "exports/zsh-cargo"
+{{- end }}
+{{- if has "rust" .tools }}
+_zsh_add_file "exports/zsh-bacon"
+{{- end }}
+{{- if has "orbstack" .tools }}
+_zsh_add_file "exports/zsh-orbstack"
+{{- end }}
 
 _cacheval z zoxide init zsh
 

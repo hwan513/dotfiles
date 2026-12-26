@@ -1,9 +1,12 @@
+fish_add_path "$HOME/.local/bin"
+
 # scripts (exports/zsh-scripts)
 fish_add_path "$XDG_CONFIG_HOME/zsh/scripts"
 
-{{- if has "orbstack" .profiles }}
+{{- if has "orbstack" .tools }}
 source ~/.orbstack/shell/init.fish 2>/dev/null; or true
 {{- end }}
 
-# for locally compiled qmk
-fish_add_path "$HOME/.local/bin"
+{{- if has "nix" .tools }}
+fish_add_path ~/.nix-profile/bin
+{{- end}}

@@ -2,6 +2,10 @@
 **/*/*.symlink
 
 # Only apply the config for the shell set in .chezmoi.toml.tmpl [data] shell.
-{{ if ne .shell "fish" }}.config/fish/** {{ end }}
-{{ if ne .shell "zsh" }}.config/zsh/** {{ end }}
+{{- if ne .shell "fish" }}
+.config/fish/**
+{{- end }}
+{{- if ne .shell "zsh" }}
+.config/zsh/**
+{{- end }}
 .config/oh-my-posh/**

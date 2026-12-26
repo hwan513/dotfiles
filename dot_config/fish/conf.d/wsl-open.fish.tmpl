@@ -1,0 +1,3 @@
+{{- if eq .os "wsl" }}
+function xdg-open; explorer.exe $argv; end
+{{- end }}

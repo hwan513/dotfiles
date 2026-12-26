@@ -4,4 +4,4 @@ export XDG_CACHE_HOME=$HOME/.cache
 export ZDOTDIR=$HOME/.config/zsh
 export VISUAL=nvim
 export EDITOR="$VISUAL"
-export BROWSER={{ if eq .chezmoi.os "darwin" }}safari{{ else }}firefox{{ end }}
+export BROWSER={{ includeTemplate "browser" . | quote }}
