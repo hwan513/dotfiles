@@ -2,5 +2,8 @@ min_version = "2026.12.19"
 
 [settings]
 experimental = true
-minimum_release_age = "7d"
-write_targets.tools = "config.local.toml"
+minimum_release_age = "14d"
+write_targets.tools = "~/.config/mise/config.local.toml"
+lockfile = true
+lockfile_auto_prune = false
+lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]

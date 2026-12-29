@@ -7,5 +7,11 @@ env = [
 {{- if has "ai" .tools }} "ai", {{- end }}
 {{- if has "node" .tools }} "node", {{- end }}
 {{- if has "python" .tools }} "python", {{- end }}
-{{- if has "rust" .tools }} "rust", {{- end }}
+{{- if has "ruby" .tools }} "ruby", {{- end }}
+{{- if has "rust" .tools }} "rust", {{- end -}}
 ]
+
+# Select every possible config environment, e.g. `MISE_ENV=all mise lock --global`
+# so the lockfile covers tools from fragments not enabled on this machine.
+[env_sets]
+all = ["host", "misc", "ai", "node", "python", "ruby", "rust"]
