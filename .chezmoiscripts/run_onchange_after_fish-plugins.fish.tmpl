@@ -3,7 +3,7 @@
 # fish_plugins hash: {{ include "dot_config/fish/fish-plugins.symlink" | sha256sum }}
 if not type -q fisher
     echo "Fisher not installed, installing..."
-    curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/791da644d33d392216f6b1a9b5fc1e470db6d7f2/functions/fisher.fish | source
+    curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/1e440bf2e12e171dc8a33c27839faa2b81180bd1/functions/fisher.fish | source
 end
 fisher update
 # apply tide configuration
