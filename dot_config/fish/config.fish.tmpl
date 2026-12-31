@@ -10,3 +10,9 @@ source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 {{- if has "nix" .tools }}
 fish_add_path ~/.nix-profile/bin
 {{- end}}
+
+{{- $sock := joinPath .chezmoi.homeDir "Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh" }}
+{{- if stat $sock }}
+# Secretive SSH agent
+set -x SSH_AUTH_SOCK {{ $sock }}
+{{- end }}

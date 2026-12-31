@@ -1,0 +1,14 @@
+[user]
+    name = {{ .name }}
+    email = {{ .email }}
+    signingkey = {{ .signingkey}}
+[commit]
+    gpgsign = true
+[gpg]
+    format = ssh
+[core]
+  compression = 9
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true

@@ -1,6 +1,9 @@
 {{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "personal" "work") -}}
 {{- $tools := promptMultichoiceOnce . "tools" "Enabled tools" (list "ai" "android" "node" "orbstack" "python" "ruby" "rust" "nix") -}}
 {{- $shell := promptChoiceOnce . "shell" "Default shell" (list "fish" "zsh") "fish" -}}
+{{- $email := promptStringOnce . "email" "Email address" -}}
+{{- $signingkey := promptStringOnce . "signingkey" "Path to signing key" -}}
+
 {{- $os := .chezmoi.os -}}
 {{- if contains "microsoft" (lower (dig "kernel" "osrelease" "" .chezmoi)) -}}
   {{- $os = "wsl" -}}
@@ -11,3 +14,6 @@ profile = {{ $profile | quote }}
 tools = {{ $tools | toToml }}
 shell = {{ $shell | quote }}
 os = {{ $os | quote }}
+name = "Henry Wang"
+email = {{ $email | quote }}
+signingkey = {{ $signingkey | quote }}
