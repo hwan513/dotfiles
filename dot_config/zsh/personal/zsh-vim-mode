@@ -5,18 +5,18 @@ bindkey -v
 export KEYTIMEOUT=11
 
 # Still use emac power
-bindkey "^A" beginning-of-line
-bindkey "^E" end-of-line
-bindkey "^K" kill-line
-bindkey "^L" clear-screen
-bindkey "^P" up-line-or-beginning-search
-bindkey "^N" down-line-or-beginning-search
-bindkey "^U" kill-whole-line
-bindkey "^W" backward-kill-word
-bindkey "^Y" yank
-bindkey "^F" forward-char
-bindkey "^ " forward-word
-bindkey "^B" backward-char
+bindkey '^A' beginning-of-line
+bindkey '^E' end-of-line
+bindkey '^K' kill-line
+bindkey '^L' clear-screen
+bindkey '^P' up-line-or-beginning-search
+bindkey '^N' down-line-or-beginning-search
+bindkey '^U' kill-whole-line
+bindkey '^W' backward-kill-word
+bindkey '^Y' yank
+bindkey '^F' forward-char
+bindkey '^ ' forward-word
+bindkey '^B' backward-char
 
 # Let surround work
 autoload -Uz surround
@@ -33,11 +33,11 @@ bindkey -M viins 'jk' vi-cmd-mode # type jk quickly to get into command mode
 # Change cursor shape for different vi modes.
 # shellcheck disable=all # following line uses zsh syntax
 function zle-keymap-select () {
-if [[ $ZLE_STATE == *overwrite* ]] && [[ $KEYMAP == (viins|main) ]]; then
+if [[ "${ZLE_STATE}" == *overwrite* ]] && [[ "${KEYMAP}" == (viins|main) ]]; then
         echo -ne '\e[2 q' # block
-    elif [[ $KEYMAP == vicmd ]]; then
+    elif [[ "${KEYMAP}" == vicmd ]]; then
         echo -ne '\e[4 q' #underline
-    elif [[ $KEYMAP == (viins|main) ]]; then
+    elif [[ "${KEYMAP}" == (viins|main) ]]; then
         echo -ne '\e[6 q'
     fi
 }
@@ -54,7 +54,7 @@ bindkey -M vicmd 'r' vi-replace-character
 zle -N zle-keymap-select
 zle-line-init() {
   zle -K viins # initiate `vi insert` as keymap (can be removed if `bindkey -V` has been set elsewhere)
-  echo -ne "\e[6 q"
+  echo -ne '\e[6 q'
 }
 zle -N zle-line-init
 echo -ne '\e[6 q'                # Use beam shape cursor on startup.

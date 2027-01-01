@@ -1,10 +1,10 @@
-set -gx XDG_CONFIG_HOME $HOME/.config
-set -gx XDG_CACHE_HOME $HOME/.cache
-set -gx VISUAL nvim
+set -gx XDG_CONFIG_HOME "$HOME/.config"
+set -gx XDG_CACHE_HOME "$HOME/.cache"
+set -gx VISUAL 'nvim'
 set -gx EDITOR "$VISUAL"
 
 set -q BROWSER; or set -gx BROWSER {{ includeTemplate "browser" . | quote }}
-set -U fish_greeting ""
+set -U fish_greeting ''
 
 set -g fish_color_command green
 set -g fish_color_option white

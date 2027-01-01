@@ -3,12 +3,12 @@ set -eu
 
 # mise config hash: {{ range (glob (joinPath .chezmoi.sourceDir "dot_config/mise/**/*.toml*") | sortAlpha) }}{{ includeTemplate . $ | sha256sum }}{{ end }}
 
-export PATH="$HOME/.local/bin${PATH:+:$PATH}"
+export PATH="${HOME}/.local/bin${PATH:+:${PATH}}"
 
 if ! command -v mise >/dev/null 2>&1; then
-    echo "mise not found, skipping global lockfile update" >&2
+    echo 'mise not found, skipping global lockfile update' >&2
     exit 0
 fi
 
-cd "$HOME"
+cd "${HOME}"
 MISE_ENV=all MISE_LOCKFILE_AUTO_PRUNE=true mise lock --global

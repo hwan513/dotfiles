@@ -2,6 +2,6 @@
 _cacheval brew /opt/homebrew/bin/brew shellenv
 
 # rosetta version of homebrew
-alias ibrew="arch -x86_64 /usr/local/bin/brew"
-alias idotnet="arch -x86_64 /usr/local/bin/dotnet"
-alias ipipx="arch -x86_64 /usr/local/bin/pipx"
+alias ibrew='arch -x86_64 /usr/local/bin/brew'
+alias idotnet='arch -x86_64 /usr/local/bin/dotnet'
+alias ipipx='arch -x86_64 /usr/local/bin/pipx'

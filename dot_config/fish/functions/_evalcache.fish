@@ -7,7 +7,7 @@ function _evalcache
     set -q FISH_EVALCACHE_DIR; or set -gx FISH_EVALCACHE_DIR "$XDG_CACHE_HOME/.fish-evalcache"
 
     set -f cmdArgs (string join -- '_' $argv | string replace -a -r '[^a-zA-Z0-9._-]' '_')
-    set -f cmd (basename $argv[1])
+    set -f cmd (basename "$argv[1]")
     set -f cacheFile "$FISH_EVALCACHE_DIR/init-$cmd-$cmdArgs.fish"
 
     if test "$FISH_EVALCACHE_DISABLE" = true

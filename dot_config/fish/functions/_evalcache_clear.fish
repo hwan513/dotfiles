@@ -10,7 +10,7 @@ function _evalcache_clear
     if test (count $argv) -eq 0
         rm $flags "$FISH_EVALCACHE_DIR"/init-*.fish
     else
-        set -l cmd (basename $argv[1])
+        set -l cmd (basename "$argv[1]")
         rm $flags "$FISH_EVALCACHE_DIR/init-$cmd"-*.fish
     end
 end

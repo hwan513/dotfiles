@@ -7,18 +7,18 @@ default-command = "st"
 diff-formatter = ["difft", "--color=always", "$left", "$right"]
 
 [git]
-private-commits = '''description(glob:'private:*')'''
+private-commits = "description(glob:'private:*')"
 
 [template-aliases]
-'format_short_signature(signature)' = 'author.name()'
+"format_short_signature(signature)" = "author.name()"
 
 [revset-aliases]
 "immutable_heads()" = "builtin_immutable_heads() | remote_bookmarks()"
 
 # Helper: finds nearest bookmark(s) after trunk(), or falls back to trunk()
-'_bookmark_anchor()' = 'heads(((trunk()..@) & (bookmarks() | remote_bookmarks())) | trunk())'
+"_bookmark_anchor()" = "heads(((trunk()..@) & (bookmarks() | remote_bookmarks())) | trunk())"
 # Always shows the full chain from the anchor to @, PLUS d generations of descendants from the anchor
-'cur(d)' = '(_bookmark_anchor()..@) | descendants(_bookmark_anchor(), d)'
+"cur(d)" = "(_bookmark_anchor()..@) | descendants(_bookmark_anchor(), d)"
 
 [signing]
 behavior = "drop"

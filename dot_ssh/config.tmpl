@@ -1,4 +1,4 @@
 {{- if eq .chezmoi.os "darwin" -}}
 Host *
-	IdentityAgent {{ .chezmoi.homeDir }}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+	IdentityAgent {{ joinPath .chezmoi.homeDir "Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh" | quote }}
 {{- end }}
