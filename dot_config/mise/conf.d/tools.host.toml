@@ -1,4 +1,25 @@
-# Install these on non-vm instances
+# Host-only tools (disabled under WSL). Karabiner is macOS-only.
 [tools."github:jtroo/kanata"]
-version = "1.10.0"
+version = "1.13"
 rename_exe = { "kanata_?????_[ax]*" = "kanata" }
+filter_bins = ["kanata"]
+
+[tools."github:pqrs-org/Karabiner-DriverKit-VirtualHIDDevice"]
+version = "8"
+os = ["macos"]
+asset_pattern = "Karabiner-DriverKit-VirtualHIDDevice-*.pkg"
+format = "raw"
+postinstall = """
+set -eu
+pkg_id="org.pqrs.Karabiner-DriverKit-VirtualHIDDevice"
+installed=$(pkgutil --pkg-info "$pkg_id" 2>/dev/null | awk '/^version:/ {print $2}')
+if [ "${installed:-}" != "$MISE_TOOL_VERSION" ]; then
+  pkg="$MISE_TOOL_INSTALL_PATH/Karabiner-DriverKit-VirtualHIDDevice-$MISE_TOOL_VERSION.pkg"
+  if [ ! -f "$pkg" ]; then
+    echo "Karabiner package not found: $pkg" >&2
+    exit 1
+  fi
+  sudo installer -pkg "$pkg" -target /
+fi
+"/Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager" activate
+"""

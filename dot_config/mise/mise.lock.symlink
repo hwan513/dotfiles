@@ -325,27 +325,12 @@ url = "https://github.com/jj-vcs/jj/releases/download/v0.47.1/jj-v0.47.1-aarch64
 url_api = "https://api.github.com/repos/jj-vcs/jj/releases/assets/711488052"
 
 [[tools."github:jtroo/kanata"]]
-version = "1.10.0"
-backend = "github:jtroo/kanata"
-specifiers = ["1.10.0"]
-unsupported_platforms = ["linux-arm64"]
-
-[tools."github:jtroo/kanata"."platforms.linux-x64"]
-checksum = "sha256:fe6ba3768c1a7a60d94628a613f168f464b7ab88d34077e26896a7d3967e5eb6"
-checksum_source = "mise-versions"
-url = "https://github.com/jtroo/kanata/releases/download/v1.10.0/linux-binaries-x64-v1.10.0.zip"
-url_api = "https://api.github.com/repos/jtroo/kanata/releases/assets/315231141"
-
-[tools."github:jtroo/kanata"."platforms.macos-arm64"]
-checksum = "sha256:19fdeb89087b83cd6c1ac8f49612206acbb5134f5b14154966dcb3fa80dc9150"
-checksum_source = "mise-versions"
-url = "https://github.com/jtroo/kanata/releases/download/v1.10.0/macos-binaries-arm64-v1.10.0.zip"
-url_api = "https://api.github.com/repos/jtroo/kanata/releases/assets/315231139"
-
-[[tools."github:jtroo/kanata"]]
 version = "1.13.0"
 backend = "github:jtroo/kanata"
-specifiers = ["latest"]
+specifiers = [
+    "1.13",
+    "latest",
+]
 
 [tools."github:jtroo/kanata"."platforms.linux-arm64"]
 checksum = "sha256:1022df527a090782fb350d8afc10d8c780bed251d63b69c6ecceb9b15661c545"
@@ -361,7 +346,6 @@ url_api = "https://api.github.com/repos/jtroo/kanata/releases/assets/899689887"
 
 [tools."github:jtroo/kanata"."platforms.macos-arm64"]
 checksum = "sha256:8bbf344c05708d2df5d3eb06d9a03758b92e56b97afeb24c3622da8870039407"
-checksum_source = "mise-versions"
 url = "https://github.com/jtroo/kanata/releases/download/v1.13.0/macos-binaries-arm64.zip"
 url_api = "https://api.github.com/repos/jtroo/kanata/releases/assets/899689853"
 
@@ -410,6 +394,20 @@ checksum = "sha256:e7370c530d093f0e3091fb49a0251f541bfa2dcadc09f39acc78521e0f011
 checksum_source = "mise-versions"
 url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-macos-arm64.tar.gz"
 url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/856500099"
+
+[[tools."github:pqrs-org/Karabiner-DriverKit-VirtualHIDDevice"]]
+version = "8.9.0"
+backend = "github:pqrs-org/Karabiner-DriverKit-VirtualHIDDevice"
+specifiers = ["8"]
+
+[tools."github:pqrs-org/Karabiner-DriverKit-VirtualHIDDevice".options]
+asset_pattern = "Karabiner-DriverKit-VirtualHIDDevice-*.pkg"
+
+[tools."github:pqrs-org/Karabiner-DriverKit-VirtualHIDDevice"."platforms.macos-arm64"]
+checksum = "sha256:bf2416f20094346fc5400a9b82a595ca857aa51d683ceed386f1c91b47663df8"
+checksum_source = "mise-versions"
+url = "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v8.9.0/Karabiner-DriverKit-VirtualHIDDevice-8.9.0.pkg"
+url_api = "https://api.github.com/repos/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/assets/782670308"
 
 [[tools."github:zellij-org/zellij"]]
 version = "0.46.1"

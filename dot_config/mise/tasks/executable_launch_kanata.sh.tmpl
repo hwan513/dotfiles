@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+#MISE description="Launch kanata"
+set -eu
+if ! kanata_path=$(command -v kanata); then
+  echo "kanata not found in PATH" >&2
+  exit 1
+fi
+
+{{- if eq .os "darwin" }}
+sudo '/Library/Application Support/org.pqrs/Karabiner-DriverKit-VirtualHIDDevice/Applications/Karabiner-VirtualHIDDevice-Daemon.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Daemon' &
+exec sudo "$kanata_path" -c "$HOME/.config/kanata/main.kbd" --port 5829
+{{- else if eq .os "linux" }}
+exec sudo "$kanata_path" -c "$HOME/.config/kanata/main.kbd" --port 5829
+{{- else }}
+echo "$(uname) detected: no kanata configuration setup for this"
+{{- end }}

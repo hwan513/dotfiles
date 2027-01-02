@@ -1,0 +1,8 @@
+(deflayer gaming
+  esc   f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12   del
+  grv   1     2     3     4     5     6     7     8     9     0     [     ]     bspc  pgup
+  tab   '     ,     .     p     y     f     g     c     r     l     /     =     \     pgdn
+  lctl  a     o     e     u     i     d     h     t     n     s     -     ret         home
+  lsft  ;     q     j     k     x     b     m     w     v     z     rsft        up
+  @fn2  lctl  lalt  lmet        spc               rmet  @fn2  ralt  rctl  left  down  rght
+)
